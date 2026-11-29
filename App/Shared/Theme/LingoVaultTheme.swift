@@ -43,9 +43,7 @@ extension View {
     func vaultStudySheet() -> some View { modifier(StudySheetStyle()) }
 }
 
-/// The type scale from DESIGN.md § Typography, in one place so the five tabs cannot
-/// drift apart. Fixed sizes rather than semantic styles because the spec pins exact
-/// points, and rounded design variants are explicitly disallowed.
+/// A shared, fixed-point system type scale keeps text consistent across tabs.
 enum LingoVaultType {
     static let pageTitle = Font.system(size: 24, weight: .semibold)
     static let sectionTitle = Font.system(size: 15, weight: .semibold)
@@ -55,7 +53,7 @@ enum LingoVaultType {
     static let caption = Font.system(size: 11)
 }
 
-/// Spacing scale from DESIGN.md § Layout: 4, 8, 12, 16, 24, 32.
+/// Standard insets for full-width and compact layouts.
 enum LingoVaultSpacing {
     static let pageInset: CGFloat = 24
     static let compactInset: CGFloat = 16
@@ -229,9 +227,7 @@ struct VaultSectionHeader: View {
 
 /// A compact single-choice chip.
 ///
-/// Selection is signalled by a checkmark, a heavier border and a heavier weight as well
-/// as by colour — DESIGN.md § Do And Don't forbids relying on colour alone for
-/// selection, which also covers Increase Contrast and grayscale displays.
+/// A checkmark, border and font weight keep the selection visible without colour.
 struct VaultChoiceChip: View {
     let title: String
     let isSelected: Bool

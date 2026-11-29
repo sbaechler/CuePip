@@ -336,8 +336,7 @@ struct LibraryView: View {
         }
     }
 
-    /// Keyed on what is actually rendered, and distinguishes an empty library from a
-    /// filter that matched nothing — DESIGN.md forbids leaving either surface blank.
+    /// Distinguishes an empty library from a filter that matched no cards.
     @ViewBuilder
     private func emptyState(isEmpty: Bool) -> some View {
         if isEmpty {
@@ -1271,8 +1270,7 @@ struct MemoryItemEditorView: View {
 /// Bulk edit for a selection of cards.
 ///
 /// Every control starts at "不变" so the sheet can only ever do what the user explicitly
-/// asked for, and the footer states the affected count before anything is committed —
-/// DESIGN.md requires showing batch scope and count before a destructive or bulk change.
+/// asked for, and the footer shows how many cards will change before committing.
 private struct BatchEditSheet: View {
     @Environment(\.dismiss) private var dismiss
 

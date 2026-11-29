@@ -287,8 +287,7 @@ struct InboxView: View {
             convertedIDs.append(inboxItem.id)
         }
 
-        // Selection is deliberately kept: the rows still exist, and DESIGN.md requires
-        // preserving selection after a mutation whenever the object survives.
+        // Keep the selection because the converted rows still exist.
         let didPersist = convertedIDs.isEmpty ? true : save()
         if didPersist, !duplicateFronts.isEmpty {
             duplicateMessage = duplicateNotice(for: duplicateFronts)

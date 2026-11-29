@@ -6,9 +6,6 @@ NOTICE.md
 README.md
 README.en.md
 README.zh-CN.md
-CONTRIBUTING.md
-PRODUCT.md
-DESIGN.md
 Package.swift
 project.yml
 LingoVault.xcodeproj/project.pbxproj
@@ -30,11 +27,8 @@ Scripts/test.sh
 Scripts/register_codex_mcp.sh
 Scripts/render_app_icon.swift
 Scripts/Benchmarks/main.swift
-docs/RELEASING.md
-docs/releases/v*.md
+docs/releases/v*[0-9].md
 docs/MCP.md
-docs/复习调度.md
-docs/制卡工作室.md
 docs/examples/日语语法示例.csv
 docs/licenses/py-fsrs-LICENSE.txt
 docs/previews/folio/README.md

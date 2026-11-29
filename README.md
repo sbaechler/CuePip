@@ -18,7 +18,7 @@ Drag a PDF or a document into CuePip and choose **Analyze & preview** in Card St
 
 ## Get started
 
-CuePip runs on **macOS 14 or later** (Apple Silicon and Intel). See the [installation and checksum guide](docs/releases/v1.0.0.en.md) for the Universal ZIP. This build is ad-hoc signed, **not notarized by Apple**. To build from source, open `LingoVault.xcodeproj` in Xcode 26.x with the macOS 26 SDK, select **LingoVault-macOS → My Mac**, and press **⌘R**.
+CuePip runs on **macOS 14 or later** (Apple Silicon and Intel). Download the Universal ZIP and its SHA-256 checksums from the [GitHub release](https://github.com/nohairblingbling/CuePip/releases/tag/v1.0.0). This build is ad-hoc signed, **not notarized by Apple**. To build from source, open `LingoVault.xcodeproj` in Xcode 26.x with the macOS 26 SDK, select **LingoVault-macOS → My Mac**, and press **⌘R**.
 
 **Try it without an AI account:** press **⇧⌘I**, drop in the [three-card sample CSV](docs/examples/field-notes/course-survey.en.csv), choose **Preview deck → Save selected cards**, then open **Today** to review. To try AI drafting instead, use the [original lecture note](docs/examples/field-notes/course-survey.en.md) and choose **Analyze & preview** after configuring a provider.
 
@@ -32,6 +32,6 @@ The [scheduler tests](Tests/LingoVaultCoreTests/FSRSSchedulerTests.swift) compar
 
 Your library, review history, and backups are local. **AI drafting is opt-in:** analyzing a document sends its selected material to the provider you configure. Use Codex CLI, Claude Code, Antigravity CLI, or an OpenAI-compatible API. A local CLI can still call a cloud model; API keys are stored in Keychain. The separate [MCP integration](docs/MCP.md) for external AI clients is off by default.
 
-[Build and test](CONTRIBUTING.md) · [Card Studio guide (中文)](docs/制卡工作室.md) · [Window gallery](docs/previews/folio/README.md)
+[Test script](Scripts/test.sh) · [Window gallery](docs/previews/folio/README.md)
 
 **License:** Source available for noncommercial use under [PolyForm Noncommercial 1.0.0](LICENSE). Commercial use outside those terms requires separate permission. Adapted FSRS material retains its [MIT notice](NOTICE.md).

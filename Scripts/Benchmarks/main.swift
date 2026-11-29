@@ -1,4 +1,4 @@
-// Offline synthetic data only. Build with swiftc -O (see CONTRIBUTING.md).
+// Offline synthetic data only. Compile alongside Sources/LingoVaultCore/*.swift with swiftc -O.
 import Foundation
 let day = 86_400.0, now = Date(timeIntervalSince1970: 1_800_000_000)
 var calendar = Calendar(identifier: .gregorian)

@@ -26,12 +26,12 @@
 
 CuePip 用 Swift 实现了 [FSRS-6 记忆模型](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm)。它分别估算每张卡的难度和记忆稳定性，再按你设定的目标记忆率排期，默认目标为 90%。整个过程在 Mac 上完成，不由 AI 决定复习日期。
 
-[调度测试](Tests/LingoVaultCoreTests/FSRSSchedulerTests.swift)用一张逾期卡的四种评分结果对照了 [py-fsrs 参考实现](https://github.com/open-spaced-repetition/py-fsrs/blob/e40a5a74799a12c9b15e01559a9b2c9f6be7a648/fsrs/scheduler.py)；短时重学保留 CuePip 自己的规则。[查看评分界面](docs/previews/field-notes/zh-CN-answer-dark.png) · [排期与个人校准](docs/复习调度.md)
+[调度测试](Tests/LingoVaultCoreTests/FSRSSchedulerTests.swift)用一张逾期卡的四种评分结果对照了 [py-fsrs 参考实现](https://github.com/open-spaced-repetition/py-fsrs/blob/e40a5a74799a12c9b15e01559a9b2c9f6be7a648/fsrs/scheduler.py)；短时重学保留 CuePip 自己的规则。[查看评分界面](docs/previews/field-notes/zh-CN-answer-dark.png)
 
 ## 哪些数据会离开 Mac？
 
 卡片、复习记录和备份都保存在本机。**AI 制卡由你主动发起**：分析文档时，选定的材料会发送给你配置的服务。可选 Codex CLI、Claude Code、Antigravity CLI 或兼容 OpenAI 的 API。本机调用 CLI 不代表模型离线运行；API 密钥存放在系统钥匙串。允许外部 AI 客户端访问词库的 [MCP 功能](docs/MCP.md)是独立开关，默认关闭。
 
-[开发与测试](CONTRIBUTING.md) · [制卡工作室指南](docs/制卡工作室.md) · [窗口图册](docs/previews/folio/README.md)
+[测试脚本](Scripts/test.sh) · [窗口图册](docs/previews/folio/README.md)
 
 **使用许可：** 原创部分采用 [PolyForm Noncommercial 1.0.0](LICENSE)，源码公开，限非商业使用。超出该许可的商业用途需另行授权。FSRS 相关第三方材料保留 [MIT 许可声明](NOTICE.md)。
