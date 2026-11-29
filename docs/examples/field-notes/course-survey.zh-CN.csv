@@ -1,0 +1,4 @@
+front,back,card_kind,content_domain,tags
+只调查结课者，漏掉了谁？,中途离开的人。他们上这门课的体验，可能和结课者不同。,qa,knowledge,Study/everyday;研究方法/抽样
+20 位结课者中有 18 位愿意推荐，90% 描述的是谁？,是接受调查的结课者中愿意推荐的比例，不是全部 100 位报名者的推荐率。,qa,knowledge,Study/everyday;研究方法/抽样
+即使邀请了所有学员，为什么还要说明谁作了答？,邀请所有人能改善抽样范围，但愿意作答的人仍可能和未作答的人不同。,qa,knowledge,Study/everyday;研究方法/抽样

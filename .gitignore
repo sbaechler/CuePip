@@ -1,0 +1,38 @@
+# Build products, archives and local editor state
+.DS_Store
+._*
+.build/
+.swiftpm/
+DerivedData/
+build/
+dist/
+*.xcresult/
+*.xcarchive/
+*.dSYM/
+*.app/
+xcuserdata/
+*.xcuserstate
+
+# Local-only material (leave existing files in place)
+.codex*/
+docs/audits/
+docs/plans/
+docs/previews/*.png
+Config/com.example.lingovault.rebuild.plist
+
+# Credentials, local databases, configuration and logs
+.env
+.env.*
+*.p12
+*.p8
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+*.store
+*.store-*
+*.sqlite
+*.sqlite-*
+*.log
+Scripts/rebuild_lingovault.sh
+docs/性能审查.md

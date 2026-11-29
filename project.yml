@@ -1,0 +1,88 @@
+name: LingoVault
+
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  defaultConfig: Debug
+  minimumXcodeGenVersion: 2.41.0
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: 1
+
+targets:
+  lingovault-mcp:
+    type: tool
+    platform: macOS
+    sources:
+      - App/MCPHelper
+      - App/MCPCommon
+    settings:
+      base:
+        PRODUCT_NAME: lingovault-mcp
+        ENABLE_DEBUG_DYLIB: NO
+        SKIP_INSTALL: YES
+  LingoVault-macOS:
+    type: application
+    productName: CuePip
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: App/Shared
+      - path: LICENSE
+        buildPhase: resources
+      - path: NOTICE.md
+        buildPhase: resources
+      - path: Sources/LingoVaultCore
+      - path: App/macOS
+      - path: App/MCPCommon
+    dependencies:
+      - target: lingovault-mcp
+        link: false
+        embed: false
+    postBuildScripts:
+      - name: Embed stdio MCP helper
+        inputFiles:
+          - $(BUILT_PRODUCTS_DIR)/lingovault-mcp
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Helpers/lingovault-mcp
+        script: |
+          set -eu
+          /usr/bin/install -d "${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Helpers"
+          /usr/bin/install -m 755 "${BUILT_PRODUCTS_DIR}/lingovault-mcp" "${TARGET_BUILD_DIR}/${CONTENTS_FOLDER_PATH}/Helpers/lingovault-mcp"
+    settings:
+      base:
+        # Scoped to this target only: a project-wide PRODUCT_NAME makes the test
+        # bundle claim the same module name and the two collide at link time.
+        PRODUCT_NAME: CuePip
+        # Keep persisted SwiftData type names and the testable module stable.
+        PRODUCT_MODULE_NAME: LingoVault
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.LingoVault.macOS
+        INFOPLIST_FILE: Config/macOS-Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CURRENT_PROJECT_VERSION: 4
+    scheme:
+      gatherCoverageData: false
+      testTargets:
+        - LingoVaultTests
+
+  LingoVaultTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: AppTests
+    dependencies:
+      - target: LingoVault-macOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.LingoVault.tests
+        GENERATE_INFOPLIST_FILE: YES
+        # The app target is named LingoVault-macOS but ships as CuePip.app
+        # (PRODUCT_NAME override above), so the derived TEST_HOST xcodegen would
+        # emit points at a binary that never exists. Pin it to the real product.
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/CuePip.app/Contents/MacOS/CuePip
+        BUNDLE_LOADER: $(TEST_HOST)
